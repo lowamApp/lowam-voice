@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <title>Lowam – Reconnaissance vocale</title>
+
+  <!-- Script OFFICIEL Thunkable -->
+  <script src="https://thunkable.github.io/webviewer-extension/thunkableWebviewerExtension.js"></script>
 </head>
+
 <body>
 
 <button onclick="startRecognition()">🎤 Parler</button>
@@ -18,10 +22,8 @@
     var texte = event.results[0][0].transcript;
     document.getElementById("resultat").innerText = texte;
 
-    // Envoi du texte à Thunkable
-    if (window.ThunkableWebviewerExtension) {
-      ThunkableWebviewerExtension.postMessage(texte);
-    }
+    // 🔥 ENVOI À THUNKABLE (MAINTENANT ÇA MARCHE)
+    ThunkableWebviewerExtension.postMessage(texte);
   };
 
   function startRecognition() {
